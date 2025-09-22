@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Wishes for Tooba</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #181824;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+    .card {
+      max-width: 500px;
+      margin: 60px auto 0 auto;
+      background: #23233a;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px #e7548055;
+      padding: 40px 30px 30px 30px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      color: #ffb6c1;
+      font-size: 2.5em;
+      margin-bottom: 0.2em;
+      text-shadow: 0 0 12px #e75480;
+    }
+    h2 {
+      color: #fff;
+      font-size: 1.3em;
+      margin-top: 0.2em;
+      margin-bottom: 1em;
+      text-shadow: 0 0 8px #ff69b4;
+    }
+    .wishes {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .wish {
+      background: #23233a;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1.15em;
+      color: #ffb6c1;
+      box-shadow: 0 2px 8px #e7548033;
+      border: 1px solid #2c2c44;
+    }
+    .wish:nth-child(even) {
+      background: #181824;
+      color: #ff69b4;
+      border: 1px solid #2c2c44;
+    }
+    .signature {
+      margin-top: 30px;
+      font-size: 1.1em;
+      color: #fff;
+      background: #23233a;
+      display: inline-block;
+      padding: 10px 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #8e44ad33;
+      border: 1px solid #2c2c44;
+    }
+    /* Heart animation */
+    .heart {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/4/49/Red_heart_icon.svg');
+      background-size: cover;
+      animation: float 6s infinite linear;
+      opacity: 0.7;
+      z-index: 3;
+    }
+    .heart1 { left: 10%; top: 80vh; animation-delay: 0s; }
+    .heart2 { left: 30%; top: 85vh; animation-delay: 1s; }
+    .heart3 { left: 50%; top: 90vh; animation-delay: 2s; }
+    .heart4 { left: 70%; top: 80vh; animation-delay: 1.5s; }
+    .heart5 { left: 85%; top: 88vh; animation-delay: 0.5s; }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-300px) scale(1.2); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    /* Fireworks (sky sparks) */
+    .firework {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="confetti"></canvas>
+  <canvas class="firework"></canvas>
+  <!-- Dynamic hearts will be added by JS -->
+  <div class="card">
+    <h1>Happy Birthday Tooba! 🎉</h1>
+    <h2>Wishing you a day filled with love, joy, and beautiful moments!</h2>
+    <div class="wishes">
+      <div class="wish">Happy birthday to my favorite person! ❤🌷</div>
+      <div class="wish">Cheers to another year of friendship! 🎂💖🎉</div>
+      <div class="wish">Wishing you the best day ever. 💕</div>
+      <div class="wish">You've made my life so much brighter 💡⭐, and I'm so grateful for your friendship. 🥹💓😇</div>
+      <div class="wish">Thank you for being such an incredible friend. 😇🥹❤ Wishing you the happiest of birthdays. 🥳😘</div>
+      <div class="wish">You're not just my best friend, you're family. 🫂</div>
+      <div class="wish">May your birthday be as amazing as you are. Happy birthday 😍😘🥳🤩</div>
+    </div>
+    <div class="signature"><b>From, Anmol</b></div>
+  </div>
+  <script>
+    // Heart animation (floating hearts)
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 90 + '%';
+      heart.style.top = '100vh';
+      heart.style.width = (30 + Math.random() * 30) + 'px';
+      heart.style.height = heart.style.width;
+      heart.style.opacity = 0.6 + Math.random() * 0.4;
+      heart.style.position = 'absolute';
+      heart.style.zIndex = 4;
+      document.body.appendChild(heart);
+      let y = window.innerHeight;
+      let speed = 1 + Math.random() * 2;
+      let scale = 1 + Math.random() * 0.5;
+      heart.style.transform = `scale(${scale})`;
+      function float() {
+        y -= speed;
+        heart.style.top = y + 'px';
+        if (y < -60) {
+          heart.remove();
+        } else {
+          requestAnimationFrame(float);
+        }
+      }
+      float();
+    }
+    setInterval(createHeart, 600);
+
+    // Confetti animation
+    const canvas = document.querySelector('.confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let pieces = [];
+    for (let i = 0; i < 120; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 8 + 4,
+        d: Math.random() * 100,
+        color: `hsl(${Math.random()*360},70%,60%)`,
+        tilt: Math.random() * 10 - 5
+      });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < pieces.length; i++) {
+        let p = pieces[i];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2, false);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      update();
+    }
+    function update() {
+      for (let i = 0; i < pieces.length; i++) {
+        let p = pieces[i];
+        p.y += Math.cos(p.d) + 2 + p.r/2;
+        p.x += Math.sin(0) * 2;
+        if (p.y > canvas.height) {
+          p.x = Math.random() * canvas.width;
+          p.y = 0;
+        }
+      }
+    }
+    setInterval(draw, 30);
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // Fireworks (sky sparks) animation
+    const fireworkCanvas = document.querySelector('.firework');
+    const fctx = fireworkCanvas.getContext('2d');
+    fireworkCanvas.width = window.innerWidth;
+    fireworkCanvas.height = window.innerHeight;
+    let fireworks = [];
+    function createFirework() {
+      const x = Math.random() * fireworkCanvas.width;
+      const y = Math.random() * fireworkCanvas.height * 0.5;
+      const colors = ["#ff69b4", "#e75480", "#fff700", "#00eaff", "#ffb6c1", "#ffffff", "#ff00cc", "#00ffcc", "#fff"];
+      for (let i = 0; i < 60; i++) {
+        const angle = (Math.PI * 2) * (i / 60);
+        const speed = Math.random() * 3.5 + 2.5;
+        fireworks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+    function drawFireworks() {
+      fctx.clearRect(0, 0, fireworkCanvas.width, fireworkCanvas.height);
+      for (let i = 0; i < fireworks.length; i++) {
+        let f = fireworks[i];
+        fctx.globalAlpha = f.alpha;
+        fctx.beginPath();
+        fctx.arc(f.x, f.y, 3.5, 0, Math.PI*2);
+        fctx.fillStyle = f.color;
+        fctx.fill();
+        f.x += f.vx;
+        f.y += f.vy;
+        f.alpha -= 0.012;
+      }
+      fireworks = fireworks.filter(f => f.alpha > 0);
+    }
+    setInterval(() => {
+      if (Math.random() < 0.6) createFirework();
+    }, 700);
+    setInterval(drawFireworks, 30);
+    window.addEventListener('resize', () => {
+      fireworkCanvas.width = window.innerWidth;
+      fireworkCanvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
